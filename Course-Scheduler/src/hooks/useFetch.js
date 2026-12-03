@@ -7,10 +7,14 @@ function useFetch(url) {
 
     useEffect(() => {
         setTimeout(() => {
-            fetch(url)
+            const token = localStorage.getItem('accessToken')
+            fetch(url, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token ? { Authorization: `Bearer ${token}` } : {})
+                }
+            })
                 .then(resp => {
-                    // Check HTTP status — 404 and 500 do not throw automatically
-                    // resp.ok is true for 200-299 status codes
                     if (!resp.ok) {
                         console.log( `Bad Response res:${resp.status}`)
                         throw new Error(`HTTP error: ${resp.status}`)
@@ -24,7 +28,6 @@ function useFetch(url) {
             })
                 .catch(err => {
                     console.log( `Catch Happened error:${err.message}`)
-                    // .catch() handles both network errors and the thrown HTTP errors
                     setError(err.message)
                     setIsPending(false)
                 })
