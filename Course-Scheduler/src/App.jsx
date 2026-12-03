@@ -4,13 +4,13 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 
 function App(){
-    const version = "2.0.0";
+    const version = "3.0.0";
     return(
         <>
             <NavBar />
             <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/About" element={<AboutPage version={version} />} />
+                <Route path="/about" element={<AboutPage version={version} />} />
             </Routes>
         </>
     )
